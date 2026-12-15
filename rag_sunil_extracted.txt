@@ -1,0 +1,536 @@
+=== Page 1 ===
+SUNIL KHATRI
+ Ajmer, Rajasthan, India  |  +91 9672983175  |  contact@sunilkhatri.wiki  |  linkedin.com/in/sunilk15  |  sunilkhatri.wiki  | 
+ github.com/Sunil1234267
+ Full-Stack Software Engineer  •  Embedded Systems & Hardware Architect  •  Generative & Agentic AI  •  Automotive
+ Electronics (BMS / VCU / BCM)
+PROFESSIONAL SUMMARY
+Depth-first Systems Engineer with 4+ years of hands-on production engineering experience spanning automotive embedded
+platforms (2021–2025 at Pravaig Dynamics and KPIT Technologies), production Generative & Agentic AI architectures, and
+distributed cloud platforms (2023–Present as an autonomous founder and systems architect). Proven track record in safety-critical
+vehicle electrification: led full ASW development for EV BMS, VCU, and BCM using Extended Kalman Filters for LFP chemistries at
+Pravaig, and led Mercedes-Benz SIL/MIL testing plus TVS Motors Renesas/ESP32 sensor firmware development at KPIT.
+Independently designed, architected, and shipped four complete production platforms: VanadiumVortex (Kubernetes-native AI fabric
+e-commerce platform with KEDA scale-to-zero GPU autoscaling and 10+ services), MotorCyclePro (custom multi-layer AEC-Q100
+automotive PCB, ESP32-S3 firmware, sub-65 μA deep sleep, LoRa/CAN/BLE, and Android/WearOS app), STP-AI (applied Generative
+AI engine featuring FLUX.2 Klein 4B fine-tuning, dynamic multi-LoRA blending, Modal serverless GPU orchestration, and 2-stage
+Real-ESRGAN refinement), and STP Receipt System (industrial IoT print management system deployed on Raspberry Pi for an active
+manufacturing plant). Distinguished by first-principles root-cause engineering, adversarial threat modeling, rigorous MISRA-C
+compliance, and quantitative decision-making measured to μA, millivolt, and cent precision.
+TECHNICAL SKILLS MATRIX
+Languages
+C, C++ (Embedded, MISRA-C:2012), Python 3, JavaScript / TypeScript, Kotlin, Bash, SQL
+Embedded & MCU
+ESP32-S3 / C3, STM32, Ti TMS540, Renesas RH850; FreeRTOS, ESP-IDF; BLE 5.0, LoRa SX1262 (IN865), CAN
+2.0B / TWAI, LIN, I2C, SPI, UART, ADC, PWM, Dual-slot OTA rollback; Ultra-low-power design (sub-65 μA baseline)
+Automotive Systems
+BMS (SoC / SoH / SoE, Extended Kalman Filter), VCU, BCM; CAN/LIN network management, UDS diagnostics (ISO
+14229), DBC authoring; AUTOSAR methodology; Vector CANoe, CANalyzer, PikeTec TPT (SIL / MIL); MATLAB &
+Simulink
+Hardware & PCB
+KiCad (schematic capture, 4-layer impedance-matched layout); AEC-Q100 / Q200 automotive component selection;
+High-side smart switches (PROFET BTS7008), ISO 7637-2 load-dump TVS protection, 50Ω coplanar RF waveguides
+Cloud & GPU
+Infrastructure
+Modal Serverless Cloud GPUs (A100/H100/B200, persistent cache volumes); Kubernetes (k3s), Docker, Docker
+Compose; KEDA (Redis queue & HTTP autoscaling, scale-to-zero GPU pods); MinIO S3 object storage (100 Gi
+PVC); NGINX Ingress, cert-manager TLS, GitHub Actions CI/CD; AWS/GCP
+Backend & Distributed
+Node.js, Express.js; PostgreSQL 16 (pg-boss background jobs, LISTEN / NOTIFY event bus, UUID PKs, advisory
+locks); Redis 7; Microservices monorepo; REST, SSE, WebSockets; SuperTokens Core, HMAC-SHA256, signed
+imgproxy
+Frontend & Mobile
+React 18, TypeScript, Vite, Zustand, Radix UI, Tailwind CSS; Android (Kotlin, Jetpack Compose, Material3, 120 fps
+RenderNode drag engine, FLIP animations, SAF Drive backup); Wear OS; Android Auto (DHU)
+Generative AI & Hugging
+Face
+Hugging Face (Diffusers, Transformers, PEFT, Accelerate, Hub, safetensors); FLUX.2 Klein 4B, SDXL; DreamBooth
+& LoRA fine-tuning; Dynamic Multi-LoRA runtime blending; 4-bit NF4 quantization (bitsandbytes); Real-ESRGAN,
+Swin2SR 4x super-resolution; Google GenAI SDK (Gemini 2.5)
+Agentic AI & Local LLM
+Autonomous Agent loops (ReAct, function calling / tool execution), Hybrid RAG (semantic chunking, vector
+embeddings, BM25, re-ranking); Local LLMs (Meta Llama 3.1 8B, Qwen 2.5 on RTX 4060 with Docker, CUDA & 4-bit
+NF4, KV cache); n8n enterprise workflows; On-chip sensor MLC
+IoT & Systems
+Engineering
+Linux systemd service architecture, Raspberry Pi 4, ESC/POS thermal printing protocol, BLE daemon, Winston
+structured JSON logging, AES-GCM hardware crypto, rolling NVS nonces, challenge-response pairing
+
+=== Page 2 ===
+PROFESSIONAL EXPERIENCE
+Senior Embedded Software Engineer — KPIT Technologies
+ March 2024 – August 2025
+Automotive Powertrain & Sensor Systems | Clients: Mercedes-Benz R&D • TVS Motors Ltd.
+ Bangalore, India
+•  Mercedes-Benz R&D (SIL / MIL Test Campaigns): Orchestrated Software-in-the-Loop and Model-in-the-Loop testing campaigns for
+ automotive powertrain ECUs using PikeTec TPT; authored regression test suites improving fault-injection test coverage by 30% and
+accelerating integration sign-off cycles.
+•  TVS Motors (Vehicle Sensor Platform Bring-Up): Led low-level firmware bring-up and peripheral driver engineering for next-generation
+ vehicle sensor suites across Renesas RH850 and ESP32 platforms; took architecture from register-level bare-metal bring-up through
+RTOS task scheduling to production release.
+•  IMU Lean Angle Sensor Innovation: Designed and deployed a proprietary 6-axis IMU sensor fusion algorithm for motorcycle lean
+ detection; modeled sensor dynamics in MATLAB/Simulink and deployed optimized C firmware to ESP32 with sub-millisecond interrupt
+response, achieving marked noise reduction over mechanical switch alternatives.
+•  Automotive Quality & Compliance: Enforced strict MISRA-C:2012 compliance across all delivered firmware modules; executed
+ cross-functional hardware-in-the-loop (HIL) validation using Vector CANoe, CANalyzer, mixed-signal oscilloscopes, and logic analyzers.
+Electronics & Embedded Engineer — Pravaig Dynamics Pvt. Ltd.
+ December 2021 – December 2023
+Electric Vehicle (EV) Platform Division | Core Powertrain & Body Electronics
+ Bengaluru, India
+•  Full ASW Ownership (BMS / VCU / BCM): Owned the complete application-software (ASW) stack for the Battery Management System,
+ Vehicle Control Unit, and Body Control Module; drove vehicle electrification from bare PCB bring-up to customer-ready roadworthy
+prototypes.
+•  Advanced BMS State Estimation: Architected and coded production BMS algorithms — State of Charge (SoC), State of Health
+ (SoH), and State of Energy (SoE) — utilizing Extended Kalman Filtering (EKF) tailored to non-linear LFP cell discharge curves;
+delivered active cell-balancing routines, pre-charge sequencing, and multi-tier thermal runaway protection.
+•  Vehicle Networking & Diagnostics: Developed complete CAN 2.0B / LIN communication drivers and UDS diagnostic services (ISO
+ 14229) for cross-ECU telemetry; created vehicle-wide DBC database files and conducted end-to-end bus load analysis in Vector CANoe.
+•  Hardware-Software Integration: Collaborated daily with hardware design and mechanical packaging teams to guide schematic
+ revisions, thermal layout, and connector selection; resolved high-voltage grounding loops and EMI transients under aggressive track
+testing.
+Founder & Principal Systems Engineer — Independent Projects
+ 2023 – Present
+Full-Stack Web • Generative AI • Embedded Hardware • Cloud Infrastructure
+ Ajmer & Remote, India
+•  Autonomous System Lifecycle: Conceived, designed, built, and shipped four enterprise-grade production systems solo — spanning
+ automotive-grade PCB fabrication, embedded firmware, mobile companion apps, generative AI inference pipelines, and distributed
+Kubernetes cloud clusters.
+•  Forensic Database & Security Auditing: Conducted exhaustive multidimensional security and concurrency audits across own
+ production systems; remediated 111 forensic database defects covering UUID migration, pg_advisory_lock distributed race-condition
+prevention, and connection-pool serialization.
+EDUCATION
+B.Tech — Electrical & Electronics Engineering
+ 2017 – 2021
+SRM Institute of Science and Technology, Chennai, India
+ Chennai, India
+CERTIFICATIONS & SPECIALIZED TRAINING
+• EV Powertrain & Embedded Systems Specialization
+Autobot Academy (India's Premier EV Engineering
+Bootcamp)
+ April 2021
+• CAN Bus Protocol & In-Vehicle Networking
+Professional Automotive Engineering Certification
+ 2022
+• IoT & Embedded Systems Specialization
+University of California, Irvine (Coursera)
+ 2021
+• Python for Everybody Specialization
+University of Michigan (Coursera)
+ 2021
+• Learn Industrial Automation
+LinkedIn Learning
+ September 2020
+• Learning FPGA Development
+LinkedIn Learning
+ October 2020
+• MATLAB 2018 Essential Training
+LinkedIn Learning
+ October 2020
+
+=== Page 3 ===
+FEATURED PRODUCTION PROJECTS • FLAGSHIP SYSTEMS
+VanadiumVortex — AI-Powered Fabric E-Commerce & ERP Platform
+ March 2025 – Present
+Production Cloud Deployment: vanadiumvortex.com | Full-Stack • Microservices • Cloud • GenAI
+ Milestone: Forensic Overhaul Sept
+ 2026
+Node.js • PostgreSQL 16 • Redis 7 • Kubernetes (k3s) • KEDA • Python GPU Engine • MinIO • SuperTokens • imgproxy • Docker
+ •  Kubernetes-Native Infrastructure: Engineered and deployed a 29-resource production k3s cluster featuring NGINX Ingress,
+ automated Let's Encrypt TLS (cert-manager), and zero-downtime rolling deployments; configured KEDA scale-to-zero GPU workers
+triggered by Redis job queue depth — reducing idle GPU hosting costs to $0.
+•  Microservices Event Architecture: Built 5 decoupled Node.js services (Catalog, Order, Auth, AI Chatbot, Razorpay Payment Bridge)
+ communicating asynchronously over PostgreSQL LISTEN/NOTIFY — eliminating HTTP coupling, webhook fragility, and intermediary
+message broker overhead.
+•  Dual-Mode Auth & Enterprise Security: Deployed SuperTokens Core alongside backward-compatible legacy JWT authentication with
+ automated bcrypt password re-hashing hooks; established granular RBAC (Admin, Staff, Finance, Logistics), IP-rate-limiting, SSRF
+defense, and HMAC-SHA256 signed imgproxy URLs to prevent Denial-of-Wallet image processing attacks.
+•  High-Capacity Storage & Logistics: Integrated self-hosted MinIO S3 object storage (100 Gi PVC across 5 dedicated buckets) with
+ on-the-fly WebP/AVIF transformation; implemented multi-courier fulfillment (Shiprocket / Easyship) through persistent pg-boss
+background workers with automated currency conversion.
+•  111-Defect Forensic Overhaul: Executed a formal multidimensional audit resolving 111 database issues: UUID primary keys against
+ enumeration attacks, distributed advisory locking on migrations, named SQL parameter translation, and SQLite serialization guarantees
+on pooled PostgreSQL.
+MotorCyclePro — Automotive Smart Controller & Mobile Ecosystem
+ 2023 – Present
+Hardware Iterations V1 (2023) • V2 (2024) • V3 Production PCB & Companion App (2026)
+ Scorecard: 130/130 Automotive
+ Audited
+KiCad • ESP32-S3-MINI-1U-N8 • BLE 5.0 • LoRa SX1262 (IN865) • CAN 2.0B • ASM330LHHTR IMU • Quectel L89HA • Kotlin (Android / Wear OS)
+ •  Automotive PCB Engineering (KiCad V1–V3): Designed a custom multi-layer automotive controller PCB; integrated
+ ESP32-S3-MINI-1U-N8 (dual-core LX7 @ 240 MHz), SX1262 LoRa (865–867 MHz IN865 band), ASM330LHHTR 6-axis automotive
+IMU (with Machine Learning Core for autonomous tip detection), Quectel L89HA GNSS/IRNSS, and TCAN1044A-Q1 CAN transceiver
+with AEC-Q100/Q200 components and conformal coating.
+•  Hardware Review & Failure Mode Rectification: Authored an authoritative hardware audit resolving 11 critical design vulnerabilities:
+ eliminated ESP32-S3 GPIO over-subscription (reconciled 33 GPIOs to 28 core + 4 add-ons); corrected load-dump TVS protection
+(replaced SMCJ24A clamping at 38.9 V with SMCJ20A to stay strictly under buck regulator LMR33630's 36 V abs-max); re-engineered
+cranking UVLO with 0.5 V hysteresis to prevent reboot loops during 8V engine cranking; corrected LiFePO4 charging chemistry.
+•  Ultra-Low-Power Sleep (<65 μA): Engineered an ultra-low-power quiescent current budget drawing only ~65 μA in deep sleep (~1.5%
+ battery capacity / month on a 10 Ah motorcycle battery); implemented multi-source RTC wake (V_IGN ADC, IMU INT1, LoRa DIO0).
+Replaced continuous LoRa CAD with hardware SetRxDutyCycle, preventing the 260 mAh/day drain of un-gated listening.
+•  Cryptographic Wire Protocol: Built an AES-128-GCM authenticated BLE communication protocol using the ESP32-S3 hardware crypto
+ accelerator; implemented rolling NVS nonces to defeat replay attacks and HMAC challenge-response pairing to prevent relay theft.
+Formulated a 25-command binary wire protocol with START_BYTE 0xAA, 16-bit payload length, and CRC8-CCITT.
+•  Android, Wear OS & Auto Companion Suite: Created a high-performance companion app in Kotlin / Jetpack Compose / Material3;
+ engineered a 120 fps hardware-RenderNode drag engine with FLIP spring physics, Storage Access Framework (SAF) JSON cloud
+backups, live telemetry gauges, Android Auto (DHU) projection, and dual-slot OTA firmware updates with CRC32 verification and
+automatic rollback.
+
+=== Page 4 ===
+FEATURED PRODUCTION PROJECTS • AI & INDUSTRIAL IOT
+STP-AI — Applied Generative AI for Industrial Design & Automation
+ March 2025 – Present
+Generative AI Studio • Diffusion Pipelines • Fine-Tuning • Cloud GPU Inference
+ Applied AI Studio
+Python • PyTorch • Hugging Face (Diffusers, PEFT) • FLUX.2 Klein 4B • Modal Cloud GPU • bitsandbytes • Real-ESRGAN
+ •  FLUX.2 Klein 4B & Hugging Face Pipeline: Architected and deployed an end-to-end diffusion pipeline using PyTorch and Hugging
+ Face Diffusers; built dual-panel photorealistic try-on and industrial styling transferring intricate textile patterns to human models while
+preserving pose, lighting, and garment folds.
+•  DreamBooth & Dynamic Multi-LoRA Blending: Fine-tuned FLUX.2 Klein via DreamBooth/LoRA rank adaptation on domain datasets;
+ engineered real-time dynamic multi-LoRA weight blending at runtime without reloading base 4B model weights into GPU VRAM.
+•  Quantization & 2-Stage Upscaling Pipeline: Applied 4-bit NormalFloat (NF4 via bitsandbytes) quantization reducing VRAM footprint by
+ >60%; architected a 2-stage enhancement pipeline combining tiled Real-ESRGAN (RRDBNet) with latent FLUX img2img refinement,
+yielding production-grade sharpness.
+•  Serverless Modal GPU & Multimodal Palettes: Deployed distributed inference on Modal serverless GPUs (A100/H100) with concurrent
+ worker pools and persistent volume model caching; integrated OpenCV CIELAB color clustering with Google Gemini 2.5 Flash API for
+multimodal palette generation.
+STP Receipt System — Industrial IoT Print Management Platform
+ September 2025 – Present
+On-Premises Production Deployment on Raspberry Pi (stp.local) | Factory Operations
+ Continuous Production (2025–2026)
+React 18 • TypeScript • Vite • Zustand • Radix UI • Node.js • Express • Winston • ESC/POS • Raspberry Pi • BLE • systemd
+ •  Industrial On-Premises Architecture: Designed and deployed a full-stack factory operations and thermal receipt platform on a
+ Raspberry Pi 4 operating 24/7 on the local manufacturing intranet at stp.local.
+•  Zero-Configuration Printer Discovery: Implemented automated LAN ESC/POS network printer discovery via subnet IP sweep and
+ /health probe verification; integrated Server-Sent Events (SSE) for zero-downtime client telemetry, alongside a background Bluetooth
+BLE daemon managed as a Linux systemd unit.
+•  Fault-Tolerant Reliability Layer: Production-hardened with Winston structured JSON logging, daily log rotation, automatic error
+ classification (Validation / Network / System / Operation), and error-spike alerts (>10 errors/min). Built typed error handling (ApiError,
+TimeoutError), 3-attempt exponential backoff retry, React error boundaries, and offline log queuing.
+ADDITIONAL TECHNICAL PROJECTS & RESEARCH
+Agentic AI & Workflow Automation (n8n & RAG)
+ 2024 – Present
+•  Architected autonomous multi-agent workflows and hybrid RAG pipelines; integrated tool calling, vector search, and self-hosted n8n
+ instances on Linux bridging enterprise finance, CRM, and textile inventory systems.
+Local LLM Inference Engine (Llama 3.1 8B on RTX 4060)
+ 2024
+•  Quantized and deployed Meta Llama 3.1 8B locally using Docker, CUDA, and 4-bit NF4 quantization; tuned KV caching and prompt
+ templates to achieve sub-30ms TTFT for 100% private, offline inference.
+IMU Sensor Fusion System (Vehicle Dynamics)
+ 2024
+•  Developed an ESP32-based Kalman-filtered lean angle estimation system with sub-millisecond interrupt response; calibrated
+ complementary filtering to reject high-frequency road vibrations while tracking dynamic lean transitions.
+Automotive Multi-Layer PCB (KiCad BMW Platform)
+ 2025 – 2026
+•  Engineered an automotive-grade daughterboard in KiCad featuring TE Superseal / Deutsch DT connector footprints, ground plane
+ isolation, ISO 7637-2 pulse suppression, and high-current copper thermal vias.
+ENGINEERING MINDSET & SYSTEMS APPROACH
+ •  First-Principles, Root-Cause Engineering: Resolves complex problems at physical, electrical, and logical root levels rather than
+ applying surface patches. Example: Proved that a standard SMCJ24A TVS diode fails to protect an LMR33630 buck regulator during
+automotive load dump because its 38.9 V clamping voltage exceeds the IC's 36 V absolute-maximum rating — mathematically deriving
+the requirement for an SMCJ20A replacement.
+•  Cross-Domain Systems Synthesis: Seamlessly reasons across mechanical vibration, silicon physics, low-level firmware, distributed
+ clouds, and user interaction. Example: Computed that motorcycle IMU rubber isolation resonance (10–30 Hz) must sit strictly above
+engine idle but below vehicle tip-over frequency to prevent Machine Learning Core (MLC) false positives.
+•  Adversarial & Security-First Threat Modeling: Analyzes multi-vector vulnerabilities at architectural conception — identifying that
+ proximity BLE beacons invite relay attacks (replaced with HMAC challenge-response), that RTC deep-sleep clock drift causes timestamp
+replay checks to fail open (replaced with NVS rolling nonces), and that unprotected image transcoding creates Denial-of-Wallet attack
+surfaces.
+•  Quantitative Precision & Standards Compliance: Every design choice is anchored in empirical calculations: quiescent sleep budgets
+ to μA precision (65 μA baseline vs. 5 mA continuous CAN drain), GPU training cost tradeoffs (T4 vs B200), and UVLO cranking
+hysteresis. Strictly adheres to formal standards (ITU-R BT.709, AEC-Q100, ISO 14229, ISO 7637-2, MISRA-C:2012) over informal
+approximations.
+
+================================================================================
+COMPREHENSIVE RAG TECHNICAL DOSSIER: GENERATIVE AI, HUGGING FACE, AGENTIC AI,
+FINE-TUNING, LOCAL LLMS & CLOUD PLATFORMS (SUNIL KHATRI)
+================================================================================
+
+This technical dossier provides deep architectural specifications, implementation
+methodologies, mathematical formalisms, and hardware-software benchmarks for Sunil
+Khatri across Generative AI, Hugging Face frameworks, Agentic AI, Parameter-Efficient
+Fine-Tuning (PEFT), Local LLM deployment, and Cloud/GPU infrastructure.
+
+
+--------------------------------------------------------------------------------
+SECTION 1: GENERATIVE AI & HUGGING FACE ECOSYSTEM ARCHITECTURE
+--------------------------------------------------------------------------------
+
+1.1 HUGGING FACE CORE FRAMEWORK MASTERY
+• diffusers: Advanced implementation and orchestration of modern diffusion pipelines.
+  - Primary architectures: Flux2KleinPipeline (Flow-Matching transformer distilled model),
+    StableDiffusionXLPipeline, AutoPipelineForImage2Image, AutoPipelineForInpainting.
+  - Schedulers & Samplers: FlowMatchEulerDiscreteScheduler, DPMSolverMultistepScheduler,
+    UniPCMultistepScheduler; configuration of custom timesteps, beta schedules, dynamic
+    thresholding, and classifier-free guidance (CFG scale: 3.5 to 7.5).
+  - Latent Space Conditioning: Multi-modal latent concatenation, cross-attention projection
+    injection, image-guided spatial embeddings, and aspect-ratio bucketing.
+• transformers: Deep working knowledge of AutoModelForCausalLM, AutoTokenizer, AutoConfig.
+  - Model sharding, safetensors serialization, dynamic weight loading, device placement
+    (device_map="auto"), attention head manipulation, rotary position embedding (RoPE) scaling.
+• accelerate: Distributed execution, FP16/BF16 mixed-precision dispatch, CPU offloading
+  (offload_folder), multi-GPU pipeline parallelism, zero-redundancy optimizer states (ZeRO).
+• huggingface_hub: Gated model authentication via dynamic runtime secrets (HF_TOKEN),
+  snapshot downloads, high-speed multi-threaded transfers using hf-transfer
+  (HF_HUB_ENABLE_HF_TRANSFER=1), persistent network volume caching.
+• safetensors: Zero-copy memory-mapped tensor serialization eliminating Python pickle
+  security risks and dramatically improving weight load times.
+
+1.2 STP-AI: APPLIED GENERATIVE AI TRY-ON & INDUSTRIAL STYLING ENGINE
+• Production Architecture: Conceived and engineered an end-to-end generative AI system
+  transforming 2D fabric prints and CAD patterns into photorealistic garment try-on visuals.
+• Pipeline Mechanics (fit_dress.py):
+  - Canvas & Resolution: Renders dual-panel (side-by-side front and back perspectives)
+    compositions on an ultra-wide 1456x728 canvas.
+  - Diffusion Inference: 28 inference steps using bfloat16 precision, guidance scale 3.5,
+    and deterministic seed control to ensure strict pattern adherence while preserving model pose,
+    lighting, studio background, and garment drape geometry.
+  - Pipeline Pooling: Loads multiple concurrent instances of Flux2KleinPipeline in memory
+    using Python queue.Queue and ThreadPoolExecutor to fully saturate NVIDIA A100 VRAM
+    (12 GB peak per worker; 2 parallel workers per 40 GB A100 instance), achieving 2x throughput.
+
+1.3 TWO-STAGE NEURAL UPSCALING & TEXTURE REFINEMENT
+• Problem: Standard diffusion upscalers blur intricate geometric fabric weaves or introduce
+  hallucinated artifacts that ruin manufacturing reproducibility.
+• Solution - Two-Stage Neural Super-Resolution:
+  - Stage 1 (Real-ESRGAN Base Upscaler): Utilizes RRDBNet (Residual-in-Residual Dense Block
+    Network with 23 blocks, 64 feature channels, 32 growth channels, 4x scale factor).
+    Executes tiled fp16 upscaling (tile size 512, tile pad 10) to completely eliminate CUDA
+    out-of-memory errors on large canvases while recovering high-frequency geometric boundaries.
+  - Stage 2 (Latent img2img Texture Refinement): Feeds the Real-ESRGAN output into a secondary
+    FLUX.2 Klein img2img refinement pass at low denoising strength (0.25–0.35) guided by the
+    original fabric reference prompt, harmoniously synthesizing authentic micro-weave textile
+    fiber textures and lighting consistency without altering geometric placement.
+
+1.4 PERCEPTUAL COLOR CLUSTERING & MULTIMODAL PALETTE GENERATION (color_combinations.py)
+• CIELAB Color Space Segmentation:
+  - Automatically evaluates distinct color layers (K in [2, 6]) in uploaded textile patterns.
+  - Converts RGB input to CIELAB space to align mathematical distance with human visual perception.
+  - Runs iterative K-Means++ clustering with Euclidean delta distance thresholds (Delta E >= 22.0).
+  - Automatically sorts detected cluster centers by Lightness (L* channel) to cleanly isolate
+    the dominant background ground from accent and motif layers.
+• Multimodal Google Gemini API Integration:
+  - Leverages google-genai SDK (gemini-2.5-flash) with structured JSON schema output
+    (types.GenerateContentConfig, response_mime_type="application/json").
+  - Sends downsampled pattern thumbnails with domain prompts to analyze design aesthetics and
+    generate culturally and trend-harmonized K-color palette recommendations.
+• Algorithmic AI Color Harmony Engine:
+  - Algorithmic fallback engine that dynamically shifts hues across color wheels (triadic,
+    tetradic, split-complementary, monochromatic) while locking L* luminance ratios, guaranteeing
+    that generated variations maintain the identical contrast and readability of the original design.
+
+
+--------------------------------------------------------------------------------
+SECTION 2: MODEL FINE-TUNING, PARAMETER-EFFICIENT ADAPTATION (PEFT) & QUANTIZATION
+--------------------------------------------------------------------------------
+
+2.1 PARAMETER-EFFICIENT FINE-TUNING (PEFT) & LoRA / QLoRA
+• Core Methodology: Specializing foundational diffusion and language models on domain-specific
+  assets without retraining entire multi-billion-parameter weight matrices.
+• Low-Rank Adaptation (LoRA) Formalism:
+  - Decomposes weight update Delta W into two low-rank matrices: W = W_0 + (alpha / r) * (B @ A),
+    where A in R^(r x k) is initialized with Gaussian noise and B in R^(d x r) is initialized to zero.
+  - Target modules: Cross-attention and self-attention projection layers (to_q, to_k, to_v, to_out[0]).
+  - Configurations: Rank r in {16, 32, 64}, scaling factor alpha in {16, 32}, dropout 0.05.
+  - Rank-Stabilized LoRA (rsLoRA): Implemented scaling factor alpha / sqrt(r) to stabilize learning
+    dynamics at higher ranks.
+• DreamBooth Subject-Specific Adaptation:
+  - Fine-tuned FLUX.2 Klein 4B and SDXL models on custom curated industrial CAD and textile datasets.
+  - Integrated class-specific prior preservation loss:
+    L = L_prior(x, c_domain) + lambda * L_prior(x_reg, c_class),
+    utilizing rare token identifiers (e.g., 'sks style') to inject proprietary visual features while
+    preventing language drift and catastrophic forgetting of general concepts.
+• Dataset Curation & Preprocessing:
+  - Automated aspect-ratio bucketing preventing distortion of non-square images.
+  - Automated synthetic captioning using BLIP-2 and WD14 vision taggers with manual trigger token injection.
+  - Loss convergence tracking using TensorBoard / Weights & Biases (AdamW optimizer, lr 1e-4 with
+    cosine annealing scheduler, warmup steps = 100).
+
+2.2 RUNTIME DYNAMIC MULTI-LoRA WEIGHT BLENDING
+• Mathematical Innovation:
+  - Merges multiple fine-tuned LoRA adapters dynamically at inference time without modifying or
+    re-downloading the underlying base model weights:
+    W_effective = W_base + sum_{i=1}^M [ alpha_i * (B_i @ A_i) ]
+  - Allows simultaneous blending of style adapters (e.g., geometric linework), texture adapters
+    (e.g., silk / jacquard weave), and colorway adapters with independent runtime weight coefficients
+    (e.g., alpha_style = 0.8, alpha_texture = 0.5).
+  - Eliminates GPU context switches, reducing adapter swapping latency from seconds to under 5 ms.
+
+2.3 ADVANCED QUANTIZATION & MEMORY OPTIMIZATION
+• 4-Bit NormalFloat (NF4 via bitsandbytes):
+  - Utilizes 4-bit NormalFloat (NF4) data type, an information-theoretically optimal quantile
+    quantization for zero-mean, unit-variance normally distributed neural network weights.
+  - Double Quantization (DQ): Quantizes the quantization constants themselves, saving an additional
+    0.37 bits per parameter (~3 GB savings across 8B models).
+  - Reduces FLUX.2 Klein 4B and Llama 3.1 8B VRAM footprint by >60%, enabling full inference on
+    consumer-tier 8 GB GPUs (NVIDIA RTX 4060).
+• Mixed Precision & Layer Optimization:
+  - bfloat16 / fp16 execution eliminating underflow in gradient calculations while halving memory.
+  - FlashAttention-2: Reformulates attention computation using tiled softmax to eliminate memory-bound
+    intermediate NxN attention matrices, reducing memory complexity from O(N^2) to O(N) and accelerating
+    forward passes by 2.5x.
+  - Gradient Checkpointing: Recomputes activations during backward pass instead of storing them, reducing
+    training VRAM by up to 70% at the cost of a minor 20% compute overhead.
+
+
+--------------------------------------------------------------------------------
+SECTION 3: AGENTIC AI, AUTONOMOUS WORKFLOWS, TOOL CALLING & RAG SYSTEMS
+--------------------------------------------------------------------------------
+
+3.1 AGENTIC AI ARCHITECTURES & DECISION LOOPS
+• ReAct (Reasoning + Acting) Autonomous Loops:
+  - Implements multi-turn autonomous agent loops that iteratively reason over user objectives, formulate
+    execution plans, select appropriate tools, inspect environment feedback, and self-correct on errors.
+  - Stop conditions and reflection mechanisms preventing infinite execution loops or catastrophic divergence.
+• Function Calling & Structured Tool Use:
+  - Authored rigorous JSON schema definitions for agent toolsets: database lookups, calculation engines,
+    hardware telemetry probes, and file system operations.
+  - Strict type validation using Pydantic / TypeScript types, ensuring deterministic inputs and outputs.
+
+3.2 RETRIEVAL-AUGMENTED GENERATION (RAG) ARCHITECTURES
+• End-to-End Hybrid RAG Pipeline:
+  - Dense Vector Retrieval: Embedding generation using modern transformer encoders (BGE-large-en-v1.5,
+    all-MiniLM-L6-v2, OpenAI text-embedding-3-small).
+  - Sparse Keyword Retrieval: BM25 / SPLADE lexical scoring to guarantee precision on exact part numbers,
+    registers, error codes, and standard identifiers (e.g., ISO 14229, AEC-Q100).
+  - Reciprocal Rank Fusion (RRF): Combines dense and sparse ranking scores to deliver optimal recall:
+    RRF_Score(d) = sum_{m in {dense, sparse}} [ 1 / (k + rank_m(d)) ], with k = 60.
+• Semantic Chunking & Document Processing:
+  - Context-preserving hierarchical chunking: Chunks technical engineering documentation along logical
+    boundaries (Markdown headings, code blocks, parameter tables) rather than naive character offsets.
+  - Sliding window overlap (500–1000 token chunks with 150 token overlap) with contextual header preservation
+    to maintain relational context across document boundaries.
+• Cross-Encoder Re-Ranking:
+  - Implements secondary re-ranking stages (e.g., BGE-reranker-large) evaluating query-document pairs
+    jointly, filtering false-positive chunks and presenting only high-confidence contexts to the generation model.
+• Portfolio & Industrial Copilot Integration:
+  - Designed and deployed client-side and server-side RAG fallback engines (as demonstrated in the
+    resume_webapp autonomous copilot), delivering instant, factual answers about project architectures,
+    electrical schematics, and firmware commit histories without hallucination.
+
+3.3 ENTERPRISE AUTOMATION & WORKFLOW ORCHESTRATION (n8n)
+• Multi-Agent Workflow Engineering:
+  - Architected production n8n automations on self-hosted Linux instances connecting ERPNext, PostgreSQL,
+    CRM systems, Google Sheets API, and automated email/Slack dispatch.
+  - Autonomous exception handling: Automatic error classification, retries with exponential backoff, and
+    fallback human-in-the-loop approvals for financial or inventory transactions.
+• Asynchronous Task Queues & Event Buses:
+  - Distributed background job processing via PostgreSQL pg-boss and Redis 7 pub/sub.
+  - Zero-downtime event streaming via Server-Sent Events (SSE) and WebSockets, ensuring seamless client
+    telemetry during long-running generative AI inference passes.
+
+
+--------------------------------------------------------------------------------
+SECTION 4: LOCAL LLM INFERENCE ENGINES, WORKSTATION DEPLOYMENT & EDGE AI
+--------------------------------------------------------------------------------
+
+4.1 WORKSTATION LOCAL LLM DEPLOYMENT (NVIDIA RTX 4060 8 GB)
+• Frameworks & Runtimes:
+  - Dockerized deployments of Meta Llama 3.1 8B, Qwen 2.5 7B/14B, and Mistral 7B using Ollama, llama.cpp,
+    and vLLM runtimes on Ubuntu Linux / Windows WSL2.
+  - Full CUDA 12 acceleration with optimized cuBLAS kernels.
+• Quantization Formats & Benchmarks:
+  - GGUF Quantization: Evaluated Q4_K_M (4-bit medium with k-quantization preserving attention weights)
+    and Q5_K_M formats; achieved <5.2 GB model memory footprint, leaving ample headroom for KV cache.
+  - 4-Bit NF4 Containerization: Configured bitsandbytes NF4 execution with device_map="auto".
+  - Generation Performance: Achieved Time-To-First-Token (TTFT) < 30 ms and continuous generation speeds
+    exceeding 45 tokens/second for 8B models.
+• Context & Cache Management:
+  - Key-Value (KV) cache quantization (FP8 / INT8 KV cache) expanding effective context window capacity
+    from 8k to 32k tokens within 8 GB VRAM.
+  - Prompt caching: Pre-computed and cached attention activations for static engineering system prompts,
+    reducing recurrent prompt evaluation latency by >85%.
+• Security & Air-Gapped Operation:
+  - 100% private, offline, air-gapped processing for sensitive proprietary engineering schematics,
+    source code, and financial ledgers with zero third-party cloud data transmission.
+
+4.2 EDGE SILICON AI & ON-CHIP NEURAL CORES
+• Hardware Target: STMicroelectronics ASM330LHHTR Automotive 6-Axis IMU.
+• Machine Learning Core (MLC) & Finite State Machines (FSM):
+  - Designed, trained, and deployed decision tree classifiers directly onto the IMU's internal silicon MLC.
+  - Autonomous event detection: Classifies vehicle dynamics, motorcycle crash events, and tip-over conditions
+    at the hardware sensor layer.
+  - Power Optimization: Operates autonomously while drawing single-digit micro-amps, waking the main
+    host microcontroller (ESP32-S3) via hardware interrupt (INT1) only when a validated threshold is met,
+    preserving the sub-65 μA deep-sleep power budget.
+• Embedded Microcontroller Inference:
+  - Ported lightweight mathematical classification algorithms and Extended Kalman Filters (EKF) to ESP32-S3
+    (dual-core Xtensa LX7 @ 240 MHz with vector instructions) and Renesas RH850 automotive microcontrollers.
+
+
+--------------------------------------------------------------------------------
+SECTION 5: CLOUD PLATFORMS, SERVERLESS GPU INFRASTRUCTURE & KUBERNETES
+--------------------------------------------------------------------------------
+
+5.1 MODAL SERVERLESS CLOUD GPU ORCHESTRATION
+• Infrastructure as Code (fit_dress.py):
+  - Defined cloud execution environments programmatically using modal.App and modal.Image.debian_slim.
+  - Automated dependency injection: PyTorch 2.6+ with CUDA 12.4, Hugging Face diffusers, transformers,
+    accelerate, safetensors, Real-ESRGAN, BasicSR, and OpenCV.
+• GPU Hardware Selection:
+  - Orchestrates dynamic GPU allocations across NVIDIA A100 (40 GB / 80 GB), H100 (80 GB SXM5), and B200.
+• High-Speed Model Caching with modal.Volume:
+  - Integrated persistent cloud network volumes (modal.Volume.from_name('hf-cache-vol')) mounted at
+    /root/.cache/huggingface.
+  - First-run model weights are downloaded once at multi-gigabit speeds using hf-transfer and committed
+    to the volume, eliminating redundant downloads on subsequent cold starts and dropping container boot
+    times by over 90%.
+• Dynamic Secret & Security Isolation:
+  - Gated Hugging Face repositories authenticated dynamically via modal.Secret.from_dict; API credentials
+    are never baked into container images.
+• True Scale-to-Zero Pay-Per-Second Billing:
+  - Containers spin up on demand, execute parallel inference batches, and automatically terminate when the
+    queue clears, guaranteeing $0 idle compute expenditure.
+
+5.2 KUBERNETES (k3s) MICROSERVICES CLUSTER & KEDA AUTOSCALING
+• Production Cluster Architecture (VanadiumVortex):
+  - Self-hosted 29-resource Kubernetes (k3s) production cluster running 5 decoupled microservices
+    (Catalog, Order, Auth, AI Chatbot, Razorpay Bridge).
+  - NGINX Ingress Controller routing HTTPS traffic with automated SSL/TLS certificate rotation via
+    cert-manager (Let's Encrypt ACME).
+• KEDA (Kubernetes Event-Driven Autoscaling):
+  - Configured KEDA ScaledObjects monitoring Redis job queue depth (redis-cli LLEN jobs:gpu_infer)
+    and HTTP traffic metrics.
+  - Scale-to-Zero GPU Pods: Scaled heavy Python GPU inference pods to 0 replicas during idle periods,
+    instantly spinning up replicas upon receiving incoming generation jobs, driving hosting costs to $0 when idle.
+• Microservices Event Bus:
+  - Implemented asynchronous communication over PostgreSQL LISTEN/NOTIFY and Redis 7 pub/sub, eliminating
+    fragile HTTP point-to-point couplings and external broker overhead.
+
+5.3 S3-COMPATIBLE OBJECT STORAGE & DEVOPS INFRASTRUCTURE
+• MinIO Distributed S3 Storage:
+  - Deployed self-hosted MinIO S3-compatible object storage backed by a 100 Gi Persistent Volume Claim (PVC)
+    partitioned across 5 dedicated buckets (product-images, ai-inputs, ai-outputs, system-assets, backups).
+  - Programmatic bucket policy configuration, pre-signed URL generation, and lifecycle management.
+• Denial-of-Wallet & SSRF Protection:
+  - HMAC-SHA256 signed imgproxy URLs for on-the-fly image resizing and WebP/AVIF compression.
+  - Strict input URL validation preventing Server-Side Request Forgery (SSRF) and image bomb decompression attacks.
+• Broad Cloud & DevOps Tooling:
+  - AWS: Experience with EC2 GPU instances (g4dn, g5, p4d), S3, IAM roles, CloudFront, CloudWatch.
+  - GCP: Google Cloud Run, Artifact Registry, Vertex AI, Compute Engine GPU instances.
+  - Edge & Vercel: Vercel serverless edge deployment, Supabase PostgreSQL, GitHub Actions CI/CD workflows
+    with automated linting, test suites, and Docker image builds.
+
+
+--------------------------------------------------------------------------------
+SECTION 6: CROSS-DOMAIN ENGINEERING SYNTHESIS & REAL-WORLD IMPACT
+--------------------------------------------------------------------------------
+
+6.1 BRIDGING EMBEDDED HARDWARE, CLOUD FABRICS & GENERATIVE AI
+• Sunil Khatri represents a rare engineering synthesis: a depth-first systems engineer equally fluent in
+  bare-metal silicon bring-up, high-speed PCB hardware design, distributed cloud-native Kubernetes clusters,
+  and cutting-edge Generative/Agentic AI pipelines.
+• Production Proof Points:
+  1. VanadiumVortex: Scaled a complete Kubernetes-native AI fabric platform featuring KEDA scale-to-zero GPU
+     workers, MinIO S3 storage, and 5 decoupled microservices with 111 forensic database concurrency remediations.
+  2. MotorCyclePro: Took an automotive smart controller from schematic capture in KiCad (4-layer PCB with
+     AEC-Q100 components, PROFET switches, and ISO 7637-2 protection) to ESP32-S3 FreeRTOS firmware (<65 μA deep
+     sleep, AES-128-GCM crypto wire protocol) and a 120 fps Kotlin Jetpack Compose Android/WearOS suite.
+  3. STP-AI: Built an applied generative AI design automation studio using FLUX.2 Klein 4B, Hugging Face
+     Diffusers, DreamBooth/LoRA fine-tuning, dynamic runtime multi-LoRA blending, 4-bit NF4 quantization,
+     and Modal serverless GPU orchestration.
+  4. STP Receipt System: Production factory thermal printing platform operating 24/7 on Raspberry Pi 4 with
+     automated ESC/POS LAN printer discovery, Winston JSON logging, and systemd services.
+  5. Automotive EV ASW (Pravaig & KPIT): Led EV BMS EKF state estimation, VCU/BCM firmware, UDS diagnostics
+     (ISO 14229), Mercedes-Benz SIL/MIL PikeTec TPT campaigns, and TVS Motors Renesas/ESP32 sensor bring-up.
+
+================================================================================

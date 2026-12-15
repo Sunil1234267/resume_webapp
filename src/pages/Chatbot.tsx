@@ -167,68 +167,65 @@ const Chatbot = () => {
     setInputMessage("");
     setIsLoading(true);
 
-    const webhookUrl = import.meta.env.VITE_N8N_CHATBOT_WEBHOOK_URL || import.meta.env.VITE_N8N_WEBHOOK_URL;
-
-    // We attempt webhook dispatch; if offline or slow, local knowledge kicks in smoothly
     let responded = false;
+    let timeoutId: ReturnType<typeof setTimeout> | undefined;
 
-    if (webhookUrl && !webhookUrl.includes("YOUR_N8N_WEBHOOK_URL")) {
-      try {
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 15000); // 15-second timeout for LLM generation
+    try {
+      const controller = new AbortController();
+      timeoutId = setTimeout(() => controller.abort(), 120000);
+      const history = messages
+        .filter((message) => message.id !== 1)
+        .slice(-8)
+        .map((message) => ({
+          role: message.sender === "user" ? "user" : "assistant",
+          content: message.text,
+        }));
 
-        const username = import.meta.env.VITE_N8N_USERNAME || "sunil_chatbot_n8n";
-        const password = import.meta.env.VITE_N8N_PASSWORD || "Utility@123";
-        const basicAuth = "Basic " + btoa(`${username}:${password}`);
+      const response = await fetch("/ollama/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          model: import.meta.env.VITE_OLLAMA_MODEL || "mn-violet-lotus:q4_k_m",
+          stream: false,
+          messages: [
+            {
+              role: "system",
+              content: `You are Sunil Khatri's portfolio Copilot. Answer clearly and accurately using the supplied portfolio context. If a fact is not in the context, say you do not have that detail rather than inventing it. Keep answers focused.\n\nPortfolio context:\n${queryLocalKnowledge(textToSend)}`,
+            },
+            ...history,
+            { role: "user", content: textToSend },
+          ],
+        }),
+        signal: controller.signal,
+      });
 
-        const response = await fetch(webhookUrl, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: basicAuth,
-            "X-Session-ID": sessionIdRef.current,
-          },
-          body: JSON.stringify({
-            chatInput: textToSend,
-            message: textToSend,
-            sessionId: sessionIdRef.current,
-            session_id: sessionIdRef.current,
-            timestamp: new Date().toISOString(),
-            source: "portfolio_copilot",
-          }),
-          signal: controller.signal,
-        });
-
-        clearTimeout(timeoutId);
-
-        if (response.ok) {
-          const data = await response.json();
-          const text =
-            typeof data === "string"
-              ? data
-              : data.output || data.response || data.message || data.text || data.reply || null;
-
-          if (text && typeof text === "string") {
-            setMessages((prev) => [
-              ...prev,
-              {
-                id: messageIdRef.current++,
-                text,
-                sender: "bot",
-                timestamp: new Date(),
-              },
-            ]);
-            responded = true;
-          }
-        }
-      } catch (err) {
-        // Fall through to local knowledge engine
-        console.log("Copilot using local knowledge base response.");
+      if (!response.ok) {
+        throw new Error(`Ollama returned HTTP ${response.status}`);
       }
+
+      const data = await response.json();
+      const text = data.message?.content;
+      if (typeof text !== "string" || !text.trim()) {
+        throw new Error("Ollama returned an empty chat response");
+      }
+
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: messageIdRef.current++,
+          text: text.trim(),
+          sender: "bot",
+          timestamp: new Date(),
+        },
+      ]);
+      responded = true;
+    } catch (error) {
+      console.warn("Ollama chat failed; using the local portfolio dossier.", error);
+    } finally {
+      if (timeoutId !== undefined) clearTimeout(timeoutId);
     }
 
     if (!responded) {
-      // Simulate subtle realistic reasoning time for high perceived quality
       setTimeout(() => {
         const localAnswer = queryLocalKnowledge(textToSend);
         setMessages((prev) => [
@@ -299,7 +296,7 @@ const Chatbot = () => {
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" title="Online" />
               </div>
               <p className="text-[11px] font-mono text-[#00E5FF]">
-                Full RAG Telemetry • 4+ Years Systems Knowledge
+                Local Ollama • 4+ Years Systems Knowledge
               </p>
             </div>
           </div>
@@ -368,7 +365,7 @@ const Chatbot = () => {
                         {message.timestamp.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
                       </span>
                       {!isUser && message.isFallback && (
-                        <span className="text-emerald-400/80">Verified Dossier</span>
+                        <span className="text-emerald-400/80">Local Dossier</span>
                       )}
                     </div>
                   </div>
@@ -424,7 +421,7 @@ const Chatbot = () => {
           </form>
           <div className="flex items-center justify-between text-[10px] font-mono text-slate-500 mt-2 px-1">
             <span>Press Enter to dispatch query</span>
-            <span>Zero latency • Offline-resilient telemetry</span>
+            <span>Local inference • Offline-resilient</span>
           </div>
         </div>
 

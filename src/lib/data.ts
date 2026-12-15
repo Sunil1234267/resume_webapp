@@ -32,7 +32,7 @@ export const resumeData = {
       "Depth-first Systems Engineer with 4+ years of hands-on production engineering experience spanning automotive embedded platforms (2021–2025 at Pravaig Dynamics and KPIT Technologies) and modern cloud-native / Generative AI systems (2023–Present as an autonomous founder and systems architect). Proven track record in safety-critical vehicle electrification: led full ASW development for EV BMS, VCU, and BCM using Extended Kalman Filters for LFP chemistries at Pravaig, and led Mercedes-Benz SIL/MIL testing plus TVS Motors Renesas/ESP32 sensor firmware development at KPIT. Independently designed, architected, and shipped four complete production platforms: VanadiumVortex (Kubernetes-native AI fabric e-commerce platform with KEDA scale-to-zero GPU autoscaling and 10+ services), MotorCyclePro (custom multi-layer AEC-Q100 automotive PCB, ESP32-S3 firmware, sub-65 μA deep sleep, LoRa/CAN/BLE, and Android/WearOS app), STP-AI (FLUX.2 Klein 4B generative pipeline delivering 600 DPI rotary-screen-print-ready textile CAD), and STP Receipt System (industrial IoT print management system deployed on local server for an active manufacturing plant). Distinguished by first-principles root-cause engineering, adversarial threat modeling, rigorous MISRA-C and automotive compliance, and quantitative decision-making measured to μA, millivolt, and cent precision.",
     contact: {
       phone: "+91 9672983175",
-      email: "sunilkhatri15@gmail.com",
+      email: "contact@sunilkhatri.wiki",
       location: "Ajmer, Rajasthan, India",
     },
     social: {
