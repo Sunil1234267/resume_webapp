@@ -1,14 +1,15 @@
-import { useEffect } from "react";
+import { lazy, useEffect } from "react";
 import { Routes, Route, useLocation, Navigate } from "react-router-dom";
 import Layout from "./components/layout/Layout";
 import SeoManager from "./components/layout/SeoManager";
-import Home from "./pages/Home";
-import About from "./pages/About";
-import Experience from "./pages/Experience";
-import Projects from "./pages/Projects";
-import Other from "./pages/Other";
-import Contact from "./pages/Contact";
-import Chatbot from "./pages/Chatbot";
+
+const Home = lazy(() => import("./pages/Home"));
+const About = lazy(() => import("./pages/About"));
+const Experience = lazy(() => import("./pages/Experience"));
+const Projects = lazy(() => import("./pages/Projects"));
+const Other = lazy(() => import("./pages/Other"));
+const Contact = lazy(() => import("./pages/Contact"));
+const Chatbot = lazy(() => import("./pages/Chatbot"));
 
 // Scroll to top immediately on navigation
 const ScrollToTop = () => {
