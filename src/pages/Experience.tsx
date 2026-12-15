@@ -43,7 +43,7 @@ const Experience = () => {
           Automotive & Embedded <span className="text-gradient-papaya">Experience</span>
         </h1>
         <p className="page-header-description">
-          4+ years of production engineering: safety-critical automotive ECUs, EV battery algorithms, 4-layer AEC-Q100 hardware, and distributed cloud AI architectures.
+          5+ years of production engineering: safety-critical automotive ECUs, EV battery algorithms, 4-layer AEC-Q100 hardware, and distributed cloud AI architectures.
         </p>
       </div>
 

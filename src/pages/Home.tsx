@@ -92,7 +92,7 @@ const Home = () => {
 
             {/* Sub-headline / Positioning Statement */}
             <p className="text-base sm:text-lg text-slate-300 font-normal leading-relaxed max-w-2xl mx-auto lg:mx-0">
-              Systems Engineer with <strong className="text-white">4+ years</strong> of hands-on production engineering across automotive embedded platforms (<span className="text-[#FF8000] font-semibold">Pravaig Dynamics</span>, <span className="text-[#00E5FF] font-semibold">Mercedes-Benz R&D</span>, <span className="text-[#FF8000] font-semibold">TVS Motors</span>) and modern cloud-native / Generative AI systems. Architect of 4 production platforms shipped solo to production.
+              Systems Engineer with <strong className="text-white">5+ years</strong> of hands-on production engineering across automotive embedded platforms (<span className="text-[#FF8000] font-semibold">Pravaig Dynamics</span>, <span className="text-[#00E5FF] font-semibold">Mercedes-Benz R&D</span>, <span className="text-[#FF8000] font-semibold">TVS Motors</span>) and modern cloud-native / Generative AI systems. Architect of 4 production platforms shipped solo to production.
             </p>
 
             {/* Key Technical Highlights Pills */}
@@ -190,7 +190,7 @@ const Home = () => {
             </div>
             <div>
               <span className="text-3xl sm:text-4xl font-black font-display text-white tracking-tight">
-                4+ Years
+                5+ Years
               </span>
               <p className="text-xs sm:text-sm font-medium text-slate-400 mt-1">
                 Automotive & Systems Engineering

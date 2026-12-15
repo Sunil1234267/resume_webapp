@@ -5,7 +5,7 @@ SUNIL KHATRI
  Full-Stack Software Engineer  •  Embedded Systems & Hardware Architect  •  Generative & Agentic AI  •  Automotive
  Electronics (BMS / VCU / BCM)
 PROFESSIONAL SUMMARY
-Depth-first Systems Engineer with 4+ years of hands-on production engineering experience spanning automotive embedded
+Depth-first Systems Engineer with 5+ years of hands-on production engineering experience spanning automotive embedded
 platforms (2021–2025 at Pravaig Dynamics and KPIT Technologies), production Generative & Agentic AI architectures, and
 distributed cloud platforms (2023–Present as an autonomous founder and systems architect). Proven track record in safety-critical
 vehicle electrification: led full ASW development for EV BMS, VCU, and BCM using Extended Kalman Filters for LFP chemistries at

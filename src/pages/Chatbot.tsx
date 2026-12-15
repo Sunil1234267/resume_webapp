@@ -109,7 +109,7 @@ const queryLocalKnowledge = (query: string): string => {
   }
 
   // Default intelligent response summarizing background
-  return `Sunil Khatri is a Senior Systems-First Software & Hardware Engineer with 4+ years of production experience:
+  return `Sunil Khatri is a Senior Systems-First Software & Hardware Engineer with 5+ years of production experience:
 • **Automotive OEM Production:** TVS Apache RTR 310 (6-axis IMU lean angle sensor fusion in C/FreeRTOS), Pravaig Dynamics (complete EV BMS ASW with Extended Kalman Filtering), and Mercedes-Benz R&D (PikeTec TPT SIL/MIL powertrain testing).
 • **4 Solo Platforms Shipped:** VanadiumVortex (k3s Kubernetes AI fabric), MotorCyclePro (4-layer AEC-Q100 hardware & 120 fps Android app), STP-AI (FLUX.2 Klein 4B multi-LoRA vector engine), and STP Receipt System (industrial POS).
 • **Forensic Rigor:** 111 database security and race-condition remediations across production architectures.
@@ -296,7 +296,7 @@ const Chatbot = () => {
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" title="Online" />
               </div>
               <p className="text-[11px] font-mono text-[#00E5FF]">
-                Local Ollama • 4+ Years Systems Knowledge
+                Local Ollama • 5+ Years Systems Knowledge
               </p>
             </div>
           </div>
