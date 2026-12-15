@@ -82,35 +82,56 @@ export async function POST(request: Request): Promise<Response> {
     );
   }
 
-  const model = process.env.GEMINI_MODEL || "gemini-4-hydrogen";
+  const primaryModel = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
+  const candidateModels =
+    primaryModel === "gemini-4-hydrogen"
+      ? [primaryModel, "gemini-3.5-flash-lite"]
+      : [primaryModel, "gemini-4-hydrogen"];
   const steps: Interactions.Step[] = [
     ...parseHistory(body.history),
     { type: "user_input", content: [{ type: "text", text: rawMessage }] },
   ];
 
+  const systemInstruction = buildSystemInstruction(rawMessage);
+
   try {
     const ai = new GoogleGenAI({ apiKey });
-    const interaction = await ai.interactions.create({
-      model,
-      store: false,
-      system_instruction: buildSystemInstruction(rawMessage),
-      input: steps,
-      generation_config: {
-        temperature: 0.3,
-        max_output_tokens: 1024,
-      },
-    });
+    let lastError: unknown;
 
-    const reply = interaction.output_text?.trim();
-    if (!reply) {
-      metric("rag_chat.requests", 1, { outcome: "empty" });
-      return Response.json({ error: "Empty response from model" }, { status: 502 });
+    for (const model of candidateModels) {
+      try {
+        const interaction = await ai.interactions.create({
+          model,
+          store: false,
+          system_instruction: systemInstruction,
+          input: steps,
+          generation_config: {
+            temperature: 0.3,
+            max_output_tokens: 1024,
+          },
+        });
+
+        const reply = interaction.output_text?.trim();
+        if (!reply) {
+          metric("rag_chat.requests", 1, { outcome: "empty" });
+          return Response.json({ error: "Empty response from model" }, { status: 502 });
+        }
+
+        metric("rag_chat.requests", 1, { outcome: "success" });
+        metric("rag_chat.duration_ms", performance.now() - startedAt, { outcome: "success" });
+
+        return Response.json({ reply, model });
+      } catch (err) {
+        lastError = err;
+        const status = (err as { status?: number })?.status;
+        if (status !== 503 && status !== 429) {
+          throw err;
+        }
+        console.warn(`[api/chat] Model ${model} returned ${status}, trying fallback...`);
+      }
     }
 
-    metric("rag_chat.requests", 1, { outcome: "success" });
-    metric("rag_chat.duration_ms", performance.now() - startedAt, { outcome: "success" });
-
-    return Response.json({ reply, model });
+    throw lastError;
   } catch (error) {
     console.error("[api/chat] Gemini RAG request failed:", error);
     metric("rag_chat.requests", 1, { outcome: "error" });

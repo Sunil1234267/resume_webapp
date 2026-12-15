@@ -172,7 +172,7 @@ const Chatbot = () => {
 
     try {
       const controller = new AbortController();
-      timeoutId = setTimeout(() => controller.abort(), 30000);
+      timeoutId = setTimeout(() => controller.abort(), 60000);
       const history = messages
         .filter((message) => message.id !== 1)
         .slice(-8)
