@@ -101,7 +101,7 @@ const queryLocalKnowledge = (query: string): string => {
 
   if (q.includes("contact") || q.includes("hire") || q.includes("email") || q.includes("location") || q.includes("phone")) {
     return `**Get in Touch with Sunil Khatri:**
-• **Email:** sunilkhatri15499@gmail.com
+• **Email:** contact@sunilkhatri.wiki
 • **Location:** Ajmer, Rajasthan, India (Open to global relocation & remote roles)
 • **LinkedIn:** linkedin.com/in/sunilk15
 • **GitHub:** github.com/Sunil1234267
@@ -172,7 +172,7 @@ const Chatbot = () => {
 
     try {
       const controller = new AbortController();
-      timeoutId = setTimeout(() => controller.abort(), 120000);
+      timeoutId = setTimeout(() => controller.abort(), 30000);
       const history = messages
         .filter((message) => message.id !== 1)
         .slice(-8)
@@ -181,32 +181,24 @@ const Chatbot = () => {
           content: message.text,
         }));
 
-      const response = await fetch("/ollama/api/chat", {
+      const response = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          model: import.meta.env.VITE_OLLAMA_MODEL || "mn-violet-lotus:q4_k_m",
-          stream: false,
-          messages: [
-            {
-              role: "system",
-              content: `You are Sunil Khatri's portfolio Copilot. Answer clearly and accurately using the supplied portfolio context. If a fact is not in the context, say you do not have that detail rather than inventing it. Keep answers focused.\n\nPortfolio context:\n${queryLocalKnowledge(textToSend)}`,
-            },
-            ...history,
-            { role: "user", content: textToSend },
-          ],
+          message: textToSend,
+          history,
         }),
         signal: controller.signal,
       });
 
       if (!response.ok) {
-        throw new Error(`Ollama returned HTTP ${response.status}`);
+        throw new Error(`RAG API returned HTTP ${response.status}`);
       }
 
       const data = await response.json();
-      const text = data.message?.content;
+      const text = data.reply;
       if (typeof text !== "string" || !text.trim()) {
-        throw new Error("Ollama returned an empty chat response");
+        throw new Error("RAG API returned an empty chat response");
       }
 
       setMessages((prev) => [
@@ -220,7 +212,7 @@ const Chatbot = () => {
       ]);
       responded = true;
     } catch (error) {
-      console.warn("Ollama chat failed; using the local portfolio dossier.", error);
+      console.warn("Server RAG chat unavailable; using the local portfolio dossier.", error);
     } finally {
       if (timeoutId !== undefined) clearTimeout(timeoutId);
     }
@@ -296,7 +288,7 @@ const Chatbot = () => {
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" title="Online" />
               </div>
               <p className="text-[11px] font-mono text-[#00E5FF]">
-                Local Ollama • 5+ Years Systems Knowledge
+                Gemini RAG Copilot • 5+ Years Systems Knowledge
               </p>
             </div>
           </div>
@@ -421,7 +413,7 @@ const Chatbot = () => {
           </form>
           <div className="flex items-center justify-between text-[10px] font-mono text-slate-500 mt-2 px-1">
             <span>Press Enter to dispatch query</span>
-            <span>Local inference • Offline-resilient</span>
+            <span>Serverless Gemini RAG • Offline-resilient</span>
           </div>
         </div>
 

@@ -22,8 +22,6 @@ const ChatWidget = () => {
   ]);
   const [isLoading, setIsLoading] = useState(false);
 
-  const webhookUrl = import.meta.env.VITE_N8N_CHATBOT_WEBHOOK_URL || import.meta.env.VITE_N8N_WEBHOOK_URL;
-
   const handleSendMessage = async (userInput: string) => {
     if (!userInput.trim()) return;
 
@@ -35,33 +33,14 @@ const ChatWidget = () => {
     setMessages((prev) => [...prev, newUserMessage]);
     setIsLoading(true);
 
-    if (!webhookUrl || webhookUrl === 'YOUR_N8N_WEBHOOK_URL_HERE') {
-        const errorMessage: Message = {
-            id: Date.now() + 1,
-            text: "Chatbot is not configured. Please set the VITE_N8N_WEBHOOK_URL in the .env file.",
-            sender: "error",
-        };
-        setMessages((prev) => [...prev, errorMessage]);
-        setIsLoading(false);
-        return;
-    }
-
     try {
-      const username = import.meta.env.VITE_N8N_USERNAME || "sunil_chatbot_n8n";
-      const password = import.meta.env.VITE_N8N_PASSWORD || "Utility@123";
-      const basicAuth = "Basic " + btoa(`${username}:${password}`);
-
-      const response = await fetch(webhookUrl, {
+      const response = await fetch("/api/chat", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: basicAuth,
         },
         body: JSON.stringify({
           message: userInput,
-          chatInput: userInput,
-          sessionId: `widget_${Date.now()}`,
-          session_id: `widget_${Date.now()}`,
         }),
       });
 
@@ -77,7 +56,7 @@ const ChatWidget = () => {
       };
       setMessages((prev) => [...prev, botReply]);
     } catch (error) {
-      console.error("Webhook call failed:", error);
+      console.error("Chat API call failed:", error);
       const errorMessage: Message = {
         id: Date.now() + 1,
         text: "Sorry, something went wrong. Please try again later.",
