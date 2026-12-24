@@ -1,5 +1,6 @@
 import { lazy, useEffect } from "react";
 import { Routes, Route, useLocation, Navigate } from "react-router-dom";
+import { Analytics } from "@vercel/analytics/react";
 import Layout from "./components/layout/Layout";
 import SeoManager from "./components/layout/SeoManager";
 
@@ -39,6 +40,7 @@ const App = () => {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>
+      <Analytics />
     </>
   );
 };
